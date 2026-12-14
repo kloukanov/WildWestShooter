@@ -32,6 +32,10 @@ private:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input, meta = (AllowPrivateAccess = "true"))
 	class UInputAction* MoveBodyAction;
 
+	// TODO: temporary action, probably going to be replaced with UI??
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input, meta = (AllowPrivateAccess = "true"))
+	class UInputAction* LoadNextEventAction;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input, meta = (AllowPrivateAccess = "true"))
 	FVector2D MoveAxisVector;
 
@@ -80,6 +84,7 @@ public:
 
 	bool CanGetGun();
 
+	
 protected:
 
 	virtual void BeginPlay() override;
@@ -87,6 +92,8 @@ protected:
 	void MoveArm(const struct FInputActionValue& Value);
 
 	void MoveBody(const struct FInputActionValue& Value);
+
+	void HandleLoadNextEventAction();
 
 public:	
 

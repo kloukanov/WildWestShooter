@@ -58,18 +58,13 @@ void AWildWestShooterPlayer::Tick(float DeltaTime)
 void AWildWestShooterPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
-
-	if (APlayerController* PlayerController = Cast<APlayerController>(GetController())) {
-		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer())) {
-			Subsystem->AddMappingContext(DefaultMappingContext, 0);
-		}
-	}
 	
 	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent)) {
 		EnhancedInputComponent->BindAction(MoveArmAction, ETriggerEvent::Triggered, this, &AWildWestShooterPlayer::MoveArm);
 		EnhancedInputComponent->BindAction(MoveBodyAction, ETriggerEvent::Triggered, this, &AWildWestShooterPlayer::MoveBody);
 		EnhancedInputComponent->BindAction(ShootAction, ETriggerEvent::Triggered, this, &AWildWestShooterPlayer::Shoot);
 		EnhancedInputComponent->BindAction(PickUpGunAction, ETriggerEvent::Triggered, this, &AWildWestShooterPlayer::PickUpGun);
+		EnhancedInputComponent->BindAction(LoadNextEventAction, ETriggerEvent::Triggered, this, &AWildWestShooterPlayer::HandleLoadNextEventAction);
 	}
 }
 
@@ -82,6 +77,11 @@ void AWildWestShooterPlayer::MoveBody(const FInputActionValue& Value) {
 	// clamped to values set inside of the animation blend
 	MoveAxisVector.X = FMath::Clamp(MoveAxisVector.X, -50.f, 50.f);
 	UE_LOG(LogTemp, Warning, TEXT("moveAxisVector: %s"), *MoveAxisVector.ToString());
+}
+
+void AWildWestShooterPlayer::HandleLoadNextEventAction() {
+	// TODO -> call subsystem to handle what happens after the duel is finished
+	UE_LOG(LogTemp, Warning, TEXT("NEXT"));
 }
 
 FVector2D AWildWestShooterPlayer::GetLookAxisVector() {

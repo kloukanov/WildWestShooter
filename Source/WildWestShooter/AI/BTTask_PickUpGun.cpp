@@ -1,6 +1,6 @@
 #include "BTTask_PickUpGun.h"
 #include "AIController.h"
-#include "../WildWestShooterPlayer.h"
+#include "WildWestShooter/Actors/WildWestShooterPlayer.h"
 #include "BehaviorTree/BlackboardComponent.h"
 
 UBTTask_PickUpGun::UBTTask_PickUpGun() {

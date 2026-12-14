@@ -2,7 +2,7 @@
 #include "AIController.h"
 #include "Kismet/GameplayStatics.h"
 #include "BehaviorTree/BlackboardComponent.h"
-#include "../WildWestShooterPlayer.h"
+#include "WildWestShooter/Actors/WildWestShooterPlayer.h"
 
 UBTService_UpdateHandPosition::UBTService_UpdateHandPosition() {
     NodeName = TEXT("Update Hand Position");

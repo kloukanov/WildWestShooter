@@ -1,6 +1,6 @@
 #include "BTTask_Shoot.h"
 #include "AIController.h"
-#include "../WildWestShooterPlayer.h"
+#include "WildWestShooter/Actors/WildWestShooterPlayer.h"
 
 UBTTask_Shoot::UBTTask_Shoot() {
     NodeName = TEXT("Shoot");
