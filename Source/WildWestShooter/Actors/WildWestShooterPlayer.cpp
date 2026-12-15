@@ -9,6 +9,7 @@
 #include "InputActionValue.h"
 #include "Gun.h"
 #include "PhysicsEngine/PhysicalAnimationComponent.h"
+#include "WildWestShooter/GameManagerGameInstanceSubsystem.h"
 
 AWildWestShooterPlayer::AWildWestShooterPlayer()
 {
@@ -80,8 +81,11 @@ void AWildWestShooterPlayer::MoveBody(const FInputActionValue& Value) {
 }
 
 void AWildWestShooterPlayer::HandleLoadNextEventAction() {
-	// TODO -> call subsystem to handle what happens after the duel is finished
 	UE_LOG(LogTemp, Warning, TEXT("NEXT"));
+	UGameManagerGameInstanceSubsystem* GMSubsystem = GetGameInstance()->GetSubsystem<UGameManagerGameInstanceSubsystem>();
+	if(GMSubsystem){
+		GMSubsystem->SelectNextEvent();
+	}
 }
 
 FVector2D AWildWestShooterPlayer::GetLookAxisVector() {
